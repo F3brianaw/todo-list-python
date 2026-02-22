@@ -10,6 +10,7 @@ Aplikasi ini membantu pengguna untuk mencatat dan mengelola tugas harian dengan 
 - Menghapus tugas
 - Menandai tugas sebagai selesai
 - Mencari tugas berdasarkan hari
+- Melihat Statistik dan Progress Bar
 - Tampilan sederhana dan mudah digunakan
 
 ## Teknologi yang Digunakan
@@ -28,4 +29,5 @@ Project ini dibuat untuk latihan :
 - Penyusunan program sederhana
 
 ## 👩‍💻 
+
 f3brianaw
