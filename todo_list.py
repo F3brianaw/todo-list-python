@@ -6,7 +6,8 @@ def menu():
 3. Tandai Selesai
 4. Delete Tugas
 5. Cari Tugas Berdasarkan Hari
-6. Keluar''')
+6. Statistik
+7. Keluar''')
 def add():
     print('\n=== TAMBAH TUGAS ===')
     nama = input("Masukkan nama tugas: ")
@@ -71,6 +72,46 @@ def carihari():
                 print()
     else:
         print("❎ Tidak ada tugas\n")
+def lihat_statistik():
+    print('📊 STATISTIK TUGAS')
+    print('-'*30)
+    total = len(tugas)
+    selesai = 0
+
+    for s in tugas:
+        if s['status'] == 'selesai':
+            selesai += 1
+
+    belum = total - selesai
+    if len(tugas) > 0:
+        persen = (selesai/total)*100
+    else:
+        persen = 0
+    
+    panjang_progress = 10
+    progress_selesai = int((persen/100)*panjang_progress)
+    progress_belum = panjang_progress - progress_selesai
+    progress = "🟩"*progress_selesai + '-'*progress_belum
+
+    print(f'Total tugas\t: {total}')
+    print(f'Total selesai\t: {selesai}')
+    print(f'Total belum\t: {belum}')
+    print(f'Persentase\t: {float(persen)}%')
+    print(f'Progress\t:{progress}{persen}%')
+
+    # status produktif
+    if persen == 100:
+        print(f'Status\t\t: Sangat Produktif')
+    elif persen >= 70:
+        print(f'Status\t\t: Produktif')
+    elif persen >= 40:
+        print(f'Status\t\t: Cukup Produktif')
+    elif persen >= 20:
+        print(f'Status\t\t: Tidak Produktif')
+    else:
+        print(f'Status\t\t: Sangat Tidak Produktif')
+    print('-'*30)
+    
 while True:
     menu()
     pilih = input("masukkan pilihan: ")
@@ -85,8 +126,11 @@ while True:
     elif pilih == '5':
         carihari()
     elif pilih == '6':
+        lihat_statistik()
+    elif pilih == '7':
         print('program selesai')
         break
     else:
         print('masukkan input yang sesuai😊')
+
         
